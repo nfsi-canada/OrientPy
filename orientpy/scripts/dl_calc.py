@@ -79,7 +79,7 @@ def get_dl_calc_arguments(argv=None):
         default='MSEED',
         help="Specify the data archive file type, either SAC " +
              " or MSEED. Note the default behaviour is to search for " +
-             "SAC files. Local archive files must have extensions of " +
+             "SAC files. Local archive files should not include the extension " +
              "'.SAC'  or '.MSEED'. These are case dependent, so specify " +
              "the correct case here.")
 
@@ -92,7 +92,7 @@ def get_dl_calc_arguments(argv=None):
         action="store",
         type=str,
         dest="server_cat",
-        default="IRIS",
+        default="USGS",
         help="Catalogue server setting: Key string for recognized server " +
              "that provide `available_event_catalogs` service (one of '" +
              "AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', " +
@@ -100,7 +100,7 @@ def get_dl_calc_arguments(argv=None):
              "'IRIS', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
              "'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', " +
              "'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', " +
-             "'USGS', 'USP'). [Default 'IRIS']")
+             "'USGS', 'USP'). [Default 'USGS']")
     Svparm.add_argument(
         "--server-wf",
         action="store",
