@@ -66,7 +66,7 @@ def get_dl_calc_arguments(argv=None):
         dest="localdata",
         default=None,
         help="Specify absolute path to a SeisComP Data Structure (SDS) " +
-             "archive containing day-long SAC or MSEED files" +
+             "archive containing day-long SAC or MSEED files " +
              "(e.g., --SDS-path=/Home/username/Data/SDS). " +
              "See https://www.seiscomp.de/seiscomp3/doc/applications/slarchive/SDS.html " +
              "for details on the SDS format. If this option is used, it takes " +
@@ -92,15 +92,15 @@ def get_dl_calc_arguments(argv=None):
         action="store",
         type=str,
         dest="server_cat",
-        default="IRIS",
+        default="USGS",
         help="Catalogue server setting: Key string for recognized server " +
              "that provide `available_event_catalogs` service (one of '" +
              "AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', " +
              "'GEOFON', 'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP', " +
-             "'IRIS', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
+             "'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
              "'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', " +
              "'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', " +
-             "'USGS', 'USP'). [Default 'IRIS']")
+             "'USGS', 'USP'). [Default 'USGS']")
     Svparm.add_argument(
         "--server-wf",
         action="store",
@@ -307,7 +307,7 @@ def main(args=None):
     print("#   __| | |    ___ __ _| | ___  #")
     print("#  / _` | |   / __/ _` | |/ __| #")
     print("# | (_| | |  | (_| (_| | | (__  #")
-    print("#  \__,_|_|___\___\__,_|_|\___| #")
+    print(r"#  \__,_|_|___\___\__,_|_|\___| #")
     print("#        |_____|                #")
     print("#                               #")
     print("#################################")

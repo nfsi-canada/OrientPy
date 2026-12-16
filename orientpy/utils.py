@@ -63,7 +63,7 @@ def catclean(cat):
     rep = np.array([], dtype=int)
     for k, event in enumerate(cat):
         for kk, ev in enumerate(cat):
-            if (ev.origins[0].time - event.origins[0].time < 60.*60.) and \
+            if (np.abs(ev.origins[0].time - event.origins[0].time) < 60.*60.) and \
                     close(ev.origins[0].latitude,
                           event.origins[0].latitude, 0.8) and \
                     close(ev.origins[0].longitude,
@@ -85,7 +85,7 @@ def checklen(st, hrs):
     st : :class:`~obspy.core.Stream`
         Stream containing waveforms
     hrs : float
-        Amount of time (hours) that should be available for analysis
+        Amount of time (sec) that should be available for analysis
 
     Returns
     -------
@@ -130,7 +130,7 @@ def resiz(x1, x2, x3):
 
 def getf(freq, A):
     """
-    Function to extract frequency in array.
+    Function to extract the group velocity at a given frequency.
 
     ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,
     RELEASED APRIL 2017
@@ -138,21 +138,24 @@ def getf(freq, A):
     Parameters
     ----------
     freq : float
-        Frequency of interest (Hz)
+        Frequency of interest (mHz)
     A : :class:`~numpy.ndarray`
-        Array of frequencies (Hz) obtained from global dispersion maps
+        Array of frequencies (mHz, first column) and path-averaged
+        group velocities (km/s, second column) obtained from global
+        dispersion maps
 
     Returns
     -------
     v : float
-        Nearest frequency in A (Hz)
+        Group velocity at frequency `freq` (km/s)
 
     """
 
     for i in np.arange((len(A))):
         if A[i, 0] == freq:
-            v = A[i, 1]
-    return v
+            return A[i, 1]
+
+    raise Exception("Frequency {0} not found in array".format(freq))
 
 
 def nv(x, v):
@@ -418,7 +421,7 @@ def pathvels(lat1, lon1, lat2, lon2,
             # find right index
             q = np.where(map10[:, 1] == nv(map10[:, 1], (D[k, 0])))[0]
             qq = np.where(map10[q, 0] == nv(map10[q, 0],  (D[k, 1])))[0]
-            idx = q[qq]
+            idx = q[qq][0]
 
             # update path
             U1[k, 0] = map10[idx, 2]
@@ -443,28 +446,43 @@ def DLcalc(stream, Rf, LPF, HPF, epi, baz, A, winlen=10., ptype=0, zcomp='Z'):
 
     Parameters
     ----------
-    stream : float
-        Latitude of origin point (deg)
-    lon1 : float
-        Longitude of origin point (deg)
-    lat2 : float
-        Latitude of end point (deg)
-    lon2 : float
-        Longitude of end point (deg)
-    map* : :class:`~numpy.ndarray`
-        maps of Rayleigh-wave dispersion at various frequencies
+    stream : :class:`~obspy.core.Stream`
+        Three-component seismograms starting at the event origin time.
+        The stream is not modified.
+    Rf : float
+        Frequency of interest (mHz)
+    LPF : float
+        Corner frequency of the lowpass filter (Hz)
+    HPF : float
+        Corner frequency of the highpass filter (Hz)
+    epi : float
+        Epicentral distance along the orbit (km)
+    baz : float
+        Back-azimuth along the orbit (deg)
+    A : :class:`~numpy.ndarray`
+        Path-averaged group velocity (km/s) as a function of
+        frequency (mHz), as returned by :func:`~orientpy.utils.pathvels`
+    winlen : float
+        Length of the time window around the predicted arrival,
+        in number of periods
+    ptype : int
+        Not used
+    zcomp : str
+        Vertical Component Identifier
 
     Returns
     -------
-    R1 : :class:`~numpy.ndarray`
-        R1 velocity path
-
-    R2 : :class:`~numpy.ndarray`
-        R2 velocity path
+    phi : float
+        Azimuth of H1 (or HN) component (deg)
+    cc : float
+        Correlation coefficient between the Hilbert-transformed vertical
+        and radial components at the azimuth `phi`
 
     """
 
-    # Pre-process
+    # Pre-process a copy, so that the input stream is not modified
+    # and can be re-used for other frequencies and orbits
+    stream = stream.copy()
     stream.taper(type='hann', max_percentage=0.05)
     stream.filter("lowpass", freq=LPF, corners=4, zerophase=True)
     stream.filter("highpass", freq=HPF, corners=4, zerophase=True)
@@ -542,7 +560,9 @@ def estimate(phi, ind):
         Mean value of robust, bootstrapped estimates
 
     s : float
-        2 Standard deviations of robust, bootstrapped estimates
+        2 x 1.96 circular standard deviations of robust,
+        bootstrapped estimates (full width of the 95% confidence
+        interval)
 
     """
 

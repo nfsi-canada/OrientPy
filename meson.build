@@ -1,5 +1,5 @@
 project('orientpy', 'c',
-  version : '0.2.2',
+  version : '0.2.3',
   license: 'MIT',
   meson_version: '>=0.64.0',
 )
@@ -32,4 +32,9 @@ py.install_sources(
     'orientpy/dispmaps/R.gv.35.txt',
     'orientpy/dispmaps/R.gv.40.txt',
     install_dir: py.get_install_dir(pure: false) / 'orientpy/dispmaps',
+)
+
+  install_data(
+    'orientpy/examples/data/LOBS3.pkl',
+    install_dir: py.get_install_dir(pure: false) / 'orientpy/examples/data',
 )

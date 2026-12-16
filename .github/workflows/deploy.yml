@@ -40,21 +40,18 @@ jobs:
           conda info
           conda config --add channels conda-forge
           conda install obspy pandas pytest libstdcxx-ng
-          pip install stdb
+          pip install git+https://github.com/schaefferaj/StDb
           pip install geographiclib
           pip install .
           conda list
 
-      # - name: Tests
-      #   shell: bash -l {0}
-      #   run: |
-      #     mkdir empty
-      #     cd empty
-      #     conda install pytest
-      #     pytest ../orientpy/tests/
-      #    conda install pytest-cov
-      #    pytest -v --cov=orientpy ../orientpy/tests/
-      #    bash <(curl -s https://codecov.io/bash)
+      - name: Tests
+        shell: bash -l {0}
+        run: |
+          export MPLBACKEND=Agg
+          mkdir empty
+          cd empty
+          pytest -v ../orientpy/tests/test_0_imports.py ../orientpy/tests/test_1_args.py ../orientpy/tests/test_3_synthetic.py
 
       - name: Make docs
         if: matrix.python-version == '3.12' 
