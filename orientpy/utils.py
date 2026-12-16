@@ -63,7 +63,7 @@ def catclean(cat):
     rep = np.array([], dtype=int)
     for k, event in enumerate(cat):
         for kk, ev in enumerate(cat):
-            if (ev.origins[0].time - event.origins[0].time < 60.*60.) and \
+            if (np.abs(ev.origins[0].time - event.origins[0].time) < 60.*60.) and \
                     close(ev.origins[0].latitude,
                           event.origins[0].latitude, 0.8) and \
                     close(ev.origins[0].longitude,
