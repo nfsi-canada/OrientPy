@@ -47,131 +47,110 @@ Usage
 
     usage: bng_calc [arguments] <Station Database>
 
-    Program to compute the orientation of the components of a station based on
-    those in a station database.
+    Program to compute the orientation of the components of a station based on those in a station
+    database.
 
     positional arguments:
-      indb                  Station Database to process from. Available formats are: 
-                            StDb (.pkl or .csv) or stationXML (.xml)
+      indb                  Station Database to process from. Available formats are: StDb (.pkl or
+                            .csv) or stationXML (.xml)
 
-    optional arguments:
+    options:
       -h, --help            show this help message and exit
-      -V VERB, --verbose VERB
-                            Enable Level of verbose output during processing. (0)
-                            No Output; (1) Output Event Analysis counter; (2)
-                            Counter and results. Default 2
+      -V, --verbose VERB    Enable Level of verbose output during processing. (0) No Output; (1)
+                            Output Event Analysis counter; (2) Counter and results. Default 2
       -O, --overwrite       Overwrite existing data on disk. [Default False]
       --save-location SAVELOC
-                            Specify Save destination. Default is BNG_RESULTS (and
-                            sub-directories based on Station Name).
+                            Specify Save destination. Default is BNG_RESULTS (and sub-directories
+                            based on Station Name).
 
     Local Data Settings:
       Settings associated with a SeisComP database for locally archived data.
 
-      --SDS-path LOCALDATA  Specify absolute path to a SeisComP Data Structure (SDS) archive containing
-                            day-long SAC or MSEED files(e.g., --SDS-path=/Home/username/Data/SDS). See
+      --SDS-path LOCALDATA  Specify absolute path to a SeisComP Data Structure (SDS) archive
+                            containing day-long SAC or MSEED files (e.g., --SDS-
+                            path=/Home/username/Data/SDS). See
                             https://www.seiscomp.de/seiscomp3/doc/applications/slarchive/SDS.html for
-                            details on the SDS format. If this option is used, it takes precedence over
-                            the --server-wf settings.
-      --dtype DTYPE         Specify the data archive file type, either SAC or MSEED. Note the
-                            default behaviour is to search for SAC files. Local archive files
-                            must have extensions of '.SAC' or '.MSEED'. These are case dependent,
-                            so specify the correct case here.
+                            details on the SDS format. If this option is used, it takes precedence
+                            over the --server-wf settings.
+      --dtype DTYPE         Specify the data archive file type, either SAC or MSEED. Note the default
+                            behaviour is to search for SAC files. Local archive files must have
+                            extensions of '.SAC' or '.MSEED'. These are case dependent, so specify the
+                            correct case here.
 
     Server Settings:
       Settings associated with FDSN datacenters for archived data.
 
       --server-cat SERVER_CAT
-                            Catalogue server setting: Key string for recognized
-                            server that provide `available_event_catalogs` service
-                            (one of 'AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA',
-                            'EMSC', 'ETH', 'GEOFON', 'GEONET', 'GFZ', 'ICGC',
-                            'IESDMC', 'INGV', 'IPGP', 'IRIS', 'IRISPH5', 'ISC',
-                            'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP', 'NOA',
-                            'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', 'RESIF',
-                            'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', 'USGS',
-                            'USP'). [Default 'IRIS']
+                            Catalogue server setting: Key string for recognized server that provide
+                            `available_event_catalogs` service (one of 'AUSPASS', 'BGR', 'EARTHSCOPE',
+                            'EIDA', 'EMSC', 'ETH', 'GEOFON', 'GEONET', 'GFZ', 'ICGC', 'IESDMC',
+                            'INGV', 'IPGP', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP',
+                            'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', 'RESIF', 'RESIFPH5',
+                            'SCEDC', 'TEXNET', 'UIB-NORSAR', 'USGS', 'USP'). [Default 'USGS']
       --server-wf SERVER_WF
-                            Waveform server setting: Base URL of FDSN web service
-                            compatible server (e.g. “http://service.iris.edu”) or
-                            key string for recognized server (one of 'AUSPASS',
-                            'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', 'GEOFON',
-                            'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP',
-                            'IRIS', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU',
-                            'NCEDC', 'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS',
-                            'RASPISHAKE', 'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET',
-                            'UIB-NORSAR', 'USGS', 'USP'). [Default 'IRIS']
-      --user-auth USERAUTH  Authentification Username and Password for the
-                            waveform server (--user-auth='username:authpassword')
-                            to access and download restricted data. [Default no
-                            user and password]
-
+                            Waveform server setting: Base URL of FDSN web service compatible server
+                            (e.g. “http://service.iris.edu”) or key string for recognized server (one
+                            of 'AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', 'GEOFON',
+                            'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP', 'IRIS', 'IRISPH5',
+                            'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP', 'NOA', 'NRCAN', 'ODC',
+                            'ORFEUS', 'RASPISHAKE', 'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-
+                            NORSAR', 'USGS', 'USP'). [Default 'IRIS']
+      --user-auth USERAUTH  Authentification Username and Password for the waveform server (--user-
+                            auth='username:authpassword') to access and download restricted data.
+                            [Default no user and password]
       --eida-token TOKENFILE
-                            Token for EIDA authentication mechanism, see
-                            http://geofon.gfz-
-                            potsdam.de/waveform/archive/auth/index.php. If a token
-                            is provided, argument --user-auth will be ignored.
-                            This mechanism is only available on select EIDA nodes.
-                            The token can be provided in form of the PGP message
-                            as a string, or the filename of a local file with the
-                            PGP message in it. [Default None]
+                            Token for EIDA authentication mechanism, see http://geofon.gfz-
+                            potsdam.de/waveform/archive/auth/index.php. If a token is provided,
+                            argument --user-auth will be ignored. This mechanism is only available on
+                            select EIDA nodes. The token can be provided in form of the PGP message as
+                            a string, or the filename of a local file with the PGP message in it.
+                            [Default None]
 
     Station Selection Parameters:
       Parameters to select a specific station.
 
-      --keys STKEYS         Specify list of Station Keys in the database to
-                            process.
-      --zcomp ZCOMP         Specify the Vertical Component Channel Identifier.
-                            [Default Z].
-      -c NAMECONV, --coord-system NAMECONV
-                            Coordinate system specification of instrument. (0)
-                            Attempt Autodetect between 1 and 2; (1) HZ, HN, HE;
-                            (2) Left Handed: HZ, H2 90 CW H1; (3) Right Handed:
-                            HZ, H2 90 CCW H1. **Note**: this option
-                            is not yet implemented. [Default 2]
+      --keys STKEYS         Specify list of Station Keys in the database to process.
+      --zcomp ZCOMP         Specify the Vertical Component Channel Identifier. [Default Z]
+      --coord-system NAMECONV
+                            Coordinate system specification of instrument. (0) Attempt Autodetect
+                            between 1 and 2; (1) HZ, HN, HE; (2) Left Handed: HZ, H2 90 CW H1; (3)
+                            Right Handed: HZ, H2 90 CCW H1 (4) Left Handed Numeric: H3, H2 90 CW H1.
+                            **Note**: This option is not implemented yet. [Default 2]
 
     Timing Parameters:
       Parameters associated with event timing and window length.
 
-      --start STARTT        Enter Start date for event catalogue search. Note,
-                            more recent of this value or station start date will
-                            be used.
-      --end ENDT            Enter End date for event catalogue search. Note, less
-                            recent of this or the station end date will be used.
-      --window WLEN         Enter length of time window following P arrival time
-                            in seconds. [Default 15.]
-      --times TT            Enter window start and end times relative to predicted
-                            P arrival time in seconds. Negative values imply start
-                            of window before P wave arrival. [Default -2., 5.]
+      --start STARTT        Enter Start date for event catalogue search. Note, more recent of this
+                            value or station start date will be used.
+      --end ENDT            Enter End date for event catalogue search. Note, less recent of this or
+                            the station end date will be used.
+      --window WLEN         Enter length of time window following P arrival time in seconds. [Default
+                            15.]
+      --times TT            Enter window start and end times relative to predicted P arrival time in
+                            seconds. Negative values imply start of window before P wave arrival.
+                            [Default -2., 5.]
+      --sampling-rate NEW_SR
+                            Specify new sampling rate in Hz. [Default no resampling]
 
     Earthquake Selection Criteria:
-      Parameters associated with selecing the subset of earthquakes to use in
-      calculations.
+      Parameters associated with selecing the subset of earthquakes to use in calculations.
 
-      --min-mag MINMAG      Specify the minimum magnitude of Earthquakes to use in
-                            the catalogue search. [Default 5.5]
-      --max-mag MAXMAG      Specify the maximum magnitude of Earthquakes to use in
-                            the catalogue search. [Default 9.]
-      --min-dist MINDIST    Specify the minimum earthquake distance (in degrees).
-                            [Default 5.]
-      --max-dist MAXDIST    Specify the maximum earthquake distance (in degrees).
-                            [Default 175.]
-      --max-dep MAXDEP      Specify maximum Earthquake Depth (km). [Default no
-                            limit]
+      --min-mag MINMAG      Specify the minimum magnitude of Earthquakes to use in the catalogue
+                            search. [Default 5.5]
+      --max-mag MAXMAG      Specify the maximum magnitude of Earthquakes to use in the catalogue
+                            search. [Default 9.]
+      --min-dist MINDIST    Specify the minimum earthquake distance (in degrees). [Default 5.]
+      --max-dist MAXDIST    Specify the maximum earthquake distance (in degrees). [Default 175.]
+      --max-dep MAXDEP      Specify maximum Earthquake Depth (km). [Default no limit]
 
     Processing Parameters:
       Parameters associated with BNG processing.
 
-      --new-sampling-rate NEW_SR
-                            Specify new sampling rate in Hz. [Default no
-                            resampling]
-      --dphi DPHI           Specify angle interval for search, in degrees.
-                            [Default 0.1]
-      --bp BP               Specify corner frequencies in Hz as a list of two
-                            floats. [Default 0.7,5.0]
-      --plot                Show processing step including raw and rotated
-                            waveforms. [Default doesn't show plot]
-
+      --dphi DPHI           Specify angle interval for search, in degrees. [Default 0.1]
+      --bp BP               Specify corner frequencies in Hz as a list of two floats. [Default
+                            0.7,5.0]
+      --plot                Show processing step including raw and rotated waveforms. [Default doesn't
+                            show plot]
 
 ``bng_average``
 ***************
@@ -205,42 +184,36 @@ Usage
     Program to average the orientations of the seismometer in a station database.
 
     positional arguments:
-      indb                  Station Database to process from. Available formats are: 
-                            StDb (.pkl or .csv) or stationXML (.xml)
+      indb                  Station Database to process from. Available formats are: StDb (.pkl or
+                            .csv) or stationXML (.xml)
 
-    optional arguments:
+    options:
       -h, --help            show this help message and exit
-      -V VERB, --verbose VERB
-                            Enable Level of verbose output during processing. (0)
-                            No Output; (1) Output Event Analysis counter; (2)
-                            Counter and results. Default 2
+      -V, --verbose VERB    Enable Level of verbose output during processing. (0) No Output; (1)
+                            Output Event Analysis counter; (2) Counter and results. Default 2
       --load-location LOADLOC
-                            Specify Load destination. Default is BNG_RESULTS (and
-                            sub-directories based on Station Name).
+                            Specify Load destination. Default is BNG_RESULTS (and sub-directories
+                            based on Station Name).
       --plot                Plot results at end (Default False)
-      --save                Set this option if you wish to save the figure.
-                            [Default does not save figure]
-      --format FMT          Specify format of figure. Can be any one of the
-                            validmatplotlib formats: 'png', 'jpg', 'eps', 'pdf'.
-                            [Default 'png']
+      --save                Set this option if you wish to save the figure. [Default does not save
+                            figure]
+      --format FMT          Specify format of figure. Can be any one of the validmatplotlib formats:
+                            'png', 'jpg', 'eps', 'pdf'. [Default 'png']
 
     Station Selection Parameters:
       Parameters to select a specific station.
 
-      --keys STKEYS         Specify list of Station Keys in the database to
-                            process.
+      --keys STKEYS         Specify list of Station Keys in the database to process.
 
     Quality control parameters:
       Quality control parameters on the estimates for calculating the average.
 
-      --cc CC               Threshold for cross-correlation betwen vertical and
-                            radial components. [Default 0.5]
-      --snr SNR             Threshold for signal-to-noise ratio on vertical
-                            component, in dB. [Default 5.]
-      --TR TR               Threshold for transverse to radial ratio (1 - T/R).
+      --cc CC               Threshold for cross-correlation betwen vertical and radial components.
                             [Default 0.5]
-      --RZ RZ               Threshold for radial to vertical ratio (1 - R/Z).
-                            [Default -1.]
+      --snr SNR             Threshold for signal-to-noise ratio on vertical component, in dB. [Default
+                            5.]
+      --TR TR               Threshold for transverse to radial ratio (1 - T/R). [Default 0.5]
+      --RZ RZ               Threshold for radial to vertical ratio (1 - R/Z). [Default -1.]
 
 DL
 ++
@@ -280,111 +253,96 @@ Usage
 
     usage: dl_calc [arguments] <Station Database>
 
-    Program to compute the orientation of the components of a station based on
-    those in a station database.
+    Program to compute the orientation of the components of a station based on those in a station
+    database.
 
     positional arguments:
-      indb                  Station Database to process from. Available formats are: 
-                            StDb (.pkl or .csv) or stationXML (.xml)
+      indb                  Station Database to process from. Available formats are: StDb (.pkl or
+                            .csv) or stationXML (.xml)
 
-    optional arguments:
+    options:
       -h, --help            show this help message and exit
-      -V VERB, --verbose VERB
-                            Enable Level of verbose output during processing. (0)
-                            No Output; (1) Output Event Analysis counter; (2)
-                            Counter and results. Default 2
+      -V, --verbose VERB    Enable Level of verbose output during processing. (0) No Output; (1)
+                            Output Event Analysis counter; (2) Counter and results. Default 2
       -O, --overwrite       Overwrite existing data on disk. [Default False]
       --save-location SAVELOC
-                            Specify Save destination. [Default is DL_RESULTS (and
-                            sub-directories based on Station Name)]
+                            Specify Save destination. [Default is DL_RESULTS (and sub-directories
+                            based on Station Name)]
 
     Local Data Settings:
       Settings associated with a SeisComP database for locally archived data.
 
-      --SDS-path LOCALDATA  Specify absolute path to a SeisComP Data Structure (SDS) archive containing
-                            day-long SAC or MSEED files(e.g., --SDS-path=/Home/username/Data/SDS). See
+      --SDS-path LOCALDATA  Specify absolute path to a SeisComP Data Structure (SDS) archive
+                            containing day-long SAC or MSEED files (e.g., --SDS-
+                            path=/Home/username/Data/SDS). See
                             https://www.seiscomp.de/seiscomp3/doc/applications/slarchive/SDS.html for
-                            details on the SDS format. If this option is used, it takes precedence over
-                            the --server-wf settings.
-      --dtype DTYPE         Specify the data archive file type, either SAC or MSEED. Note the
-                            default behaviour is to search for SAC files. Local archive files
-                            must have extensions of '.SAC' or '.MSEED'. These are case dependent,
-                            so specify the correct case here.
+                            details on the SDS format. If this option is used, it takes precedence
+                            over the --server-wf settings.
+      --dtype DTYPE         Specify the data archive file type, either SAC or MSEED. Note the default
+                            behaviour is to search for SAC files. Local archive files must have
+                            extensions of '.SAC' or '.MSEED'. These are case dependent, so specify the
+                            correct case here.
 
     Server Settings:
       Settings associated with FDSN datacenters for archived data.
 
       --server-cat SERVER_CAT
-                            Catalogue server setting: Key string for recognized
-                            server that provide `available_event_catalogs` service
-                            (one of 'AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA',
-                            'EMSC', 'ETH', 'GEOFON', 'GEONET', 'GFZ', 'ICGC',
-                            'IESDMC', 'INGV', 'IPGP', 'IRIS', 'IRISPH5', 'ISC',
-                            'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP', 'NOA',
-                            'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', 'RESIF',
-                            'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', 'USGS',
-                            'USP'). [Default 'IRIS']
+                            Catalogue server setting: Key string for recognized server that provide
+                            `available_event_catalogs` service (one of 'AUSPASS', 'BGR', 'EARTHSCOPE',
+                            'EIDA', 'EMSC', 'ETH', 'GEOFON', 'GEONET', 'GFZ', 'ICGC', 'IESDMC',
+                            'INGV', 'IPGP', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP',
+                            'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', 'RESIF', 'RESIFPH5',
+                            'SCEDC', 'TEXNET', 'UIB-NORSAR', 'USGS', 'USP'). [Default 'USGS']
       --server-wf SERVER_WF
-                            Waveform server setting: Base URL of FDSN web service
-                            compatible server (e.g. “http://service.iris.edu”) or
-                            key string for recognized server (one of 'AUSPASS',
-                            'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', 'GEOFON',
-                            'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP',
-                            'IRIS', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU',
-                            'NCEDC', 'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS',
-                            'RASPISHAKE', 'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET',
-                            'UIB-NORSAR', 'USGS', 'USP'). [Default 'IRIS']
-      --user-auth USERAUTH  Authentification Username and Password for the
-                            waveform server (--user-auth='username:authpassword')
-                            to access and download restricted data. [Default no
-                            user and password]
+                            Waveform server setting: Base URL of FDSN web service compatible server
+                            (e.g. “http://service.iris.edu”) or key string for recognized server (one
+                            of 'AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', 'GEOFON',
+                            'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP', 'IRIS', 'IRISPH5',
+                            'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', 'NIEP', 'NOA', 'NRCAN', 'ODC',
+                            'ORFEUS', 'RASPISHAKE', 'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-
+                            NORSAR', 'USGS', 'USP'). [Default 'IRIS']
+      --user-auth USERAUTH  Authentification Username and Password for the waveform server (--user-
+                            auth='username:authpassword') to access and download restricted data.
+                            [Default no user and password]
       --eida-token TOKENFILE
-                            Token for EIDA authentication mechanism, see
-                            http://geofon.gfz-
-                            potsdam.de/waveform/archive/auth/index.php. If a token
-                            is provided, argument --user-auth will be ignored.
-                            This mechanism is only available on select EIDA nodes.
-                            The token can be provided in form of the PGP message
-                            as a string, or the filename of a local file with the
-                            PGP message in it. [Default None]
+                            Token for EIDA authentication mechanism, see http://geofon.gfz-
+                            potsdam.de/waveform/archive/auth/index.php. If a token is provided,
+                            argument --user-auth will be ignored. This mechanism is only available on
+                            select EIDA nodes. The token can be provided in form of the PGP message as
+                            a string, or the filename of a local file with the PGP message in it.
+                            [Default None]
 
     Station Selection Parameters:
       Parameters to select a specific station.
 
-      --keys STKEYS         Specify list of Station Keys in the database to
-                            process.
-      --zcomp ZCOMP         Specify the Vertical Component Channel Identifier.
-                            [Default Z].
+      --keys STKEYS         Specify list of Station Keys in the database to process.
+      --zcomp ZCOMP         Specify the Vertical Component Channel Identifier. [Default Z].
       --coord-system NAMECONV
-                            Coordinate system specification of instrument. (0)
-                            Attempt Autodetect between 1 and 2; (1) HZ, HN, HE;
-                            (2) Left Handed: HZ, H2 90 CW H1; (3) Right Handed:
-                            HZ, H2 90 CCW H1 (4) Left Handed Numeric: H3, H2 90 CW
-                            H1. **Note**: This option is not implemented yet. [Default 2]
+                            Coordinate system specification of instrument. (0) Attempt Autodetect
+                            between 1 and 2; (1) HZ, HN, HE; (2) Left Handed: HZ, H2 90 CW H1; (3)
+                            Right Handed: HZ, H2 90 CCW H1 (4) Left Handed Numeric: H3, H2 90 CW H1.
+                            **Note**: This option is not implemented yet. [Default 2]
 
     Timing Parameters:
       Parameters associated with event timing and window length.
 
-      --start STARTT        Enter Start date for event catalogue search. Note,
-                            more recent of this value or station start date will
-                            be used.
-      --end ENDT            Enter End date for event catalogue search. Note, less
-                            recent of this or the station end date will be used.
-      --window TWIN         Enter time window length in days. A non-zero value
-                            will cause the results to repeat for each set of twin
-                            days in the operating window, calculating the change
-                            in orientation over time. [Default 0]
+      --start STARTT        Enter Start date for event catalogue search. Note, more recent of this
+                            value or station start date will be used.
+      --end ENDT            Enter End date for event catalogue search. Note, less recent of this or
+                            the station end date will be used.
+      --window TWIN         Enter time window length in days. A non-zero value will cause the results
+                            to repeat for each set of twin days in the operating window, calculating
+                            the change in orientation over time. [Default 0]
+      --sampling-rate NEW_SR
+                            Specify new sampling rate in Hz. [Default 2. Hz]
 
     Earthquake Selection Criteria:
-      Parameters associated with selecing the subset of earthquakes to use in
-      calculations.
+      Parameters associated with selecing the subset of earthquakes to use in calculations.
 
-      --min-mag MINMAG      Specify the minimum magnitude of Earthquakes to use in
-                            the catalogue search. [Default 5.5]
-      --min-dist MINDIST    Specify the minimum earthquake distance (in degrees).
-                            [Default 5.]
-      --max-dist MAXDIST    Specify the maximum earthquake distance (in degrees).
-                            [Default 175.]
+      --min-mag MINMAG      Specify the minimum magnitude of Earthquakes to use in the catalogue
+                            search. [Default 5.5]
+      --min-dist MINDIST    Specify the minimum earthquake distance (in degrees). [Default 5.]
+      --max-dist MAXDIST    Specify the maximum earthquake distance (in degrees). [Default 175.]
       --max-dep MAXDEP      Specify maximum Earthquake Depth (km). [Default 150.]
 
 ``dl_average``
@@ -419,31 +377,25 @@ Usage
     Program to average the orientations of the seismometer in a station database.
 
     positional arguments:
-      indb                  Station Database to process from. Available formats are: 
-                            StDb (.pkl or .csv) or stationXML (.xml)
+      indb                  Station Database to process from. Available formats are: StDb (.pkl or
+                            .csv) or stationXML (.xml)
 
-    optional arguments:
+    options:
       -h, --help            show this help message and exit
-      -V VERB, --verbose VERB
-                            Enable Level of verbose output during processing. (0)
-                            No Output; (1) Output Event Analysis counter; (2)
-                            Counter and results. Default 2
+      -V, --verbose VERB    Enable Level of verbose output during processing. (0) No Output; (1)
+                            Output Event Analysis counter; (2) Counter and results. Default 2
       --load-location LOADLOC
-                            Specify Load destination. [Default is DL_RESULTS (and
-                            sub-directories based on Station Name)]
+                            Specify Load destination. [Default is DL_RESULTS (and sub-directories
+                            based on Station Name)]
       --plot                Plot results at end [Default False]
-      --save                Set this option if you wish to save the figure.
-                            [Default does not save figure]
-      --format FMT          Specify format of figure. Can be any one of the
-                            validmatplotlib formats: 'png', 'jpg', 'eps', 'pdf'.
-                            [Default 'png']
-      --cc CC               Cross-correlation threshold for final estimate.
-                            [Default 0.8]
-      --min-mag MINMAG      Specify default minimum magnitude to include in average. [Default
-                            5.5]
-                        
+      --save                Set this option if you wish to save the figure. [Default does not save
+                            figure]
+      --format FMT          Specify format of figure. Can be any one of the validmatplotlib formats:
+                            'png', 'jpg', 'eps', 'pdf'. [Default 'png']
+      --cc CC               Cross-correlation threshold for final estimate. [Default 0.8]
+      --min-mag MINMAG      Specify default minimum magnitude to include in average. [Default 5.5]
+
     Station Selection Parameters:
       Parameters to select a specific station.
 
-      --keys STKEYS         Specify list of Station Keys in the database to
-                            process.
+      --keys STKEYS         Specify list of Station Keys in the database to process.

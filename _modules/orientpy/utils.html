@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>orientpy.utils &mdash; Home 0.2.2 documentation</title>
+  <title>orientpy.utils &mdash; Home 0.2.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=000c92bf"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=a47416a6"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -97,7 +97,7 @@
 <span class="c1"># This file is part of OrientPy.</span>
 <span class="c1">#</span>
 <span class="c1"># Permission is hereby granted, free of charge, to any person obtaining a copy</span>
-<span class="c1"># of this software and associated documentation files (the &quot;Software&quot;), to deal</span>
+<span class="c1"># of this software and associated documentation files (the "Software"), to deal</span>
 <span class="c1"># in the Software without restriction, including without limitation the rights</span>
 <span class="c1"># to use, copy, modify, merge, publish, distribute, sublicense, and/or sell</span>
 <span class="c1"># copies of the Software, and to permit persons to whom the Software is</span>
@@ -106,7 +106,7 @@
 <span class="c1"># The above copyright notice and this permission notice shall be included in</span>
 <span class="c1"># all copies or substantial portions of the Software.</span>
 <span class="c1">#</span>
-<span class="c1"># THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR</span>
+<span class="c1"># THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR</span>
 <span class="c1"># IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,</span>
 <span class="c1"># FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE</span>
 <span class="c1"># AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER</span>
@@ -131,7 +131,7 @@
 <div class="viewcode-block" id="catclean">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.catclean">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">catclean</span><span class="p">(</span><span class="n">cat</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    This function looks for repeat events in a catalogue of</span>
 <span class="sd">    earthquakes.</span>
 
@@ -148,7 +148,7 @@
 <span class="sd">    rep : :class:`~numpy.ndarray`</span>
 <span class="sd">        1D array of repeat events in the catalogue.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x2</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">val</span><span class="p">:</span>
@@ -159,7 +159,7 @@
     <span class="n">rep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">event</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cat</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">kk</span><span class="p">,</span> <span class="n">ev</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cat</span><span class="p">):</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">time</span> <span class="o">-</span> <span class="n">event</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">time</span> <span class="o">&lt;</span> <span class="mf">60.</span><span class="o">*</span><span class="mf">60.</span><span class="p">)</span> <span class="ow">and</span> \
+            <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">time</span> <span class="o">-</span> <span class="n">event</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">time</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">60.</span><span class="o">*</span><span class="mf">60.</span><span class="p">)</span> <span class="ow">and</span> \
                     <span class="n">close</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
                           <span class="n">event</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span> <span class="ow">and</span> \
                     <span class="n">close</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
@@ -173,7 +173,7 @@
 <div class="viewcode-block" id="checklen">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.checklen">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">checklen</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">hrs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to check if there is enough downloaded data to run program</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -184,7 +184,7 @@
 <span class="sd">    st : :class:`~obspy.core.Stream`</span>
 <span class="sd">        Stream containing waveforms</span>
 <span class="sd">    hrs : float</span>
-<span class="sd">        Amount of time (hours) that should be available for analysis</span>
+<span class="sd">        Amount of time (sec) that should be available for analysis</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -192,7 +192,7 @@
 <span class="sd">    boolean</span>
 <span class="sd">        Whether or not the check is successful</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">L</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">((</span><span class="n">L</span><span class="p">)):</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">UTCDateTime</span><span class="p">(</span><span class="n">st</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">endtime</span><span class="p">)</span> <span class="o">-</span>
@@ -208,7 +208,7 @@
 <div class="viewcode-block" id="resiz">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.resiz">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">resiz</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to resize arrays to all identical shapes</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -217,7 +217,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    x* : :class:`~numpy.ndarray`</span>
-<span class="sd">        Array for which to check length (here it&#39;s trace.data)</span>
+<span class="sd">        Array for which to check length (here it's trace.data)</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -225,7 +225,7 @@
 <span class="sd">    x* : :class:`~numpy.ndarray`</span>
 <span class="sd">        Array trimmed to shortest segment</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">x1</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">x2</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">x3</span><span class="p">)]))</span>
     <span class="k">return</span> <span class="n">x1</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">L</span><span class="p">],</span> <span class="n">x2</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">L</span><span class="p">],</span> <span class="n">x3</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">L</span><span class="p">]</span></div>
 
@@ -234,8 +234,8 @@
 <div class="viewcode-block" id="getf">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.getf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">getf</span><span class="p">(</span><span class="n">freq</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Function to extract frequency in array.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Function to extract the group velocity at a given frequency.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
 <span class="sd">    RELEASED APRIL 2017</span>
@@ -243,28 +243,31 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    freq : float</span>
-<span class="sd">        Frequency of interest (Hz)</span>
+<span class="sd">        Frequency of interest (mHz)</span>
 <span class="sd">    A : :class:`~numpy.ndarray`</span>
-<span class="sd">        Array of frequencies (Hz) obtained from global dispersion maps</span>
+<span class="sd">        Array of frequencies (mHz, first column) and path-averaged</span>
+<span class="sd">        group velocities (km/s, second column) obtained from global</span>
+<span class="sd">        dispersion maps</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    v : float</span>
-<span class="sd">        Nearest frequency in A (Hz)</span>
+<span class="sd">        Group velocity at frequency `freq` (km/s)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">))):</span>
         <span class="k">if</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">freq</span><span class="p">:</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">v</span></div>
+            <span class="k">return</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"Frequency </span><span class="si">{0}</span><span class="s2"> not found in array"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">freq</span><span class="p">))</span></div>
 
 
 
 <div class="viewcode-block" id="nv">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.nv">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nv</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to find nearest value in an array.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -282,7 +285,7 @@
 <span class="sd">    x[idx] : float</span>
 <span class="sd">        Nearest value to v in x</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">x</span><span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">v</span><span class="p">))</span><span class="o">.</span><span class="n">argmin</span><span class="p">()]</span></div>
 
@@ -291,7 +294,7 @@
 <div class="viewcode-block" id="rms">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.rms">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rms</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to calculate root-mean-square of array.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -307,7 +310,7 @@
 <span class="sd">    rms : float</span>
 <span class="sd">        Root-Mean-Square value of `x`</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span></div>
 
@@ -316,7 +319,7 @@
 <div class="viewcode-block" id="mad">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.mad">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mad</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to calculate Median Absolute Deviation.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -332,7 +335,7 @@
 <span class="sd">    mad : float</span>
 <span class="sd">        Median Absolute deviation of `x`</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span></div>
 
@@ -341,7 +344,7 @@
 <div class="viewcode-block" id="outlier">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.outlier">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">outlier</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lim</span><span class="o">=</span><span class="mf">5.0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to remove outliers based on MAD threshold</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -358,7 +361,7 @@
 <span class="sd">        Shortened array where robust standard units are</span>
 <span class="sd">        lower than `lim`</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">x</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">/</span><span class="n">mad</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">lim</span><span class="p">]</span></div>
 
@@ -367,7 +370,7 @@
 <div class="viewcode-block" id="boot">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.boot">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">boot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bootnum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to calculate directional mean value from bootstrap.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -385,7 +388,7 @@
 <span class="sd">    m : :class:`~numpy.ndarray`</span>
 <span class="sd">        Array of directional mean values</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">bootnum</span><span class="p">))</span>
     <span class="n">L</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -399,7 +402,7 @@
 <div class="viewcode-block" id="centerat">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.centerat">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">centerat</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to re-center azimuth array to the mean value.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -417,7 +420,7 @@
 <span class="sd">    phinew : :class:`~numpy.ndarray`</span>
 <span class="sd">        Re-centered azimuth array</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">phinew</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">phi</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -441,7 +444,7 @@
 <a class="viewcode-back" href="../../api.html#orientpy.utils.pathvels">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pathvels</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">,</span>
              <span class="n">map10</span><span class="p">,</span> <span class="n">map15</span><span class="p">,</span> <span class="n">map20</span><span class="p">,</span> <span class="n">map25</span><span class="p">,</span> <span class="n">map30</span><span class="p">,</span> <span class="n">map35</span><span class="p">,</span> <span class="n">map40</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Overall function to get path-averaged group velocity.</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -468,7 +471,7 @@
 <span class="sd">    R2 : :class:`~numpy.ndarray`</span>
 <span class="sd">        R2 velocity path</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">Rearth</span> <span class="o">=</span> <span class="mf">6371.25</span>
     <span class="n">circE</span> <span class="o">=</span> <span class="mf">2.</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">Rearth</span>
@@ -476,17 +479,17 @@
     <span class="c1"># Get distance and azimuth</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Inverse</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">)</span>
 
-    <span class="n">minor</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">&#39;s12&#39;</span><span class="p">])</span> <span class="o">/</span> <span class="mf">1000.</span>
+    <span class="n">minor</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'s12'</span><span class="p">])</span> <span class="o">/</span> <span class="mf">1000.</span>
     <span class="n">major</span> <span class="o">=</span> <span class="n">circE</span><span class="o">-</span><span class="n">minor</span>
 
-    <span class="n">l1</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">&#39;azi1&#39;</span><span class="p">])</span>
-    <span class="n">l2</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">&#39;azi1&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="mf">180.</span><span class="p">)</span>
+    <span class="n">l1</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">'azi1'</span><span class="p">])</span>
+    <span class="n">l2</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">lat1</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">'azi1'</span><span class="p">]</span> <span class="o">-</span> <span class="mf">180.</span><span class="p">)</span>
 
     <span class="n">deg</span> <span class="o">=</span> <span class="mf">111.17</span>
     <span class="n">D1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">((</span><span class="mi">361</span><span class="p">)):</span>
         <span class="n">b</span> <span class="o">=</span> <span class="n">l1</span><span class="o">.</span><span class="n">Position</span><span class="p">(</span><span class="n">deg</span><span class="o">*</span><span class="mi">1000</span><span class="o">*</span><span class="n">i</span><span class="p">)</span>
-        <span class="n">p2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s1">&#39;lat2&#39;</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lon2&#39;</span><span class="p">]])</span>
+        <span class="n">p2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s1">'lat2'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lon2'</span><span class="p">]])</span>
 
         <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">D1</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">p2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -494,14 +497,14 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">D1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">D1</span><span class="p">,</span> <span class="n">p2</span><span class="p">))</span>
 
-        <span class="n">bb</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Inverse</span><span class="p">(</span><span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lat2&#39;</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lon2&#39;</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">bb</span><span class="p">[</span><span class="s1">&#39;s12&#39;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">deg</span><span class="o">*</span><span class="mf">1000.</span><span class="p">:</span>
+        <span class="n">bb</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Inverse</span><span class="p">(</span><span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lat2'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lon2'</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">bb</span><span class="p">[</span><span class="s1">'s12'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">deg</span><span class="o">*</span><span class="mf">1000.</span><span class="p">:</span>
             <span class="k">break</span>
 
     <span class="n">D2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">((</span><span class="mi">361</span><span class="p">)):</span>
         <span class="n">b</span> <span class="o">=</span> <span class="n">l2</span><span class="o">.</span><span class="n">Position</span><span class="p">(</span><span class="n">deg</span><span class="o">*</span><span class="mi">1000</span><span class="o">*</span><span class="n">i</span><span class="p">)</span>
-        <span class="n">p2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s1">&#39;lat2&#39;</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lon2&#39;</span><span class="p">]])</span>
+        <span class="n">p2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s1">'lat2'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lon2'</span><span class="p">]])</span>
 
         <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">D2</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">p2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -509,8 +512,8 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">D2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">D2</span><span class="p">,</span> <span class="n">p2</span><span class="p">))</span>
 
-        <span class="n">bb</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Inverse</span><span class="p">(</span><span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lat2&#39;</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">&#39;lon2&#39;</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">bb</span><span class="p">[</span><span class="s1">&#39;s12&#39;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">deg</span><span class="o">*</span><span class="mf">1000.0</span><span class="p">:</span>
+        <span class="n">bb</span> <span class="o">=</span> <span class="n">Geodesic</span><span class="o">.</span><span class="n">WGS84</span><span class="o">.</span><span class="n">Inverse</span><span class="p">(</span><span class="n">lat2</span><span class="p">,</span> <span class="n">lon2</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lat2'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'lon2'</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">bb</span><span class="p">[</span><span class="s1">'s12'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">deg</span><span class="o">*</span><span class="mf">1000.0</span><span class="p">:</span>
             <span class="k">break</span>
 
     <span class="c1"># We now have lat and lon points along the major and minor great circles.</span>
@@ -544,7 +547,7 @@
             <span class="c1"># find right index</span>
             <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">map10</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">nv</span><span class="p">(</span><span class="n">map10</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="n">D</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="mi">0</span><span class="p">])))[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">qq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">map10</span><span class="p">[</span><span class="n">q</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">nv</span><span class="p">(</span><span class="n">map10</span><span class="p">[</span><span class="n">q</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>  <span class="p">(</span><span class="n">D</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">])))[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="n">idx</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="n">qq</span><span class="p">]</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="n">qq</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
             <span class="c1"># update path</span>
             <span class="n">U1</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">map10</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
@@ -563,8 +566,8 @@
 
 <div class="viewcode-block" id="DLcalc">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.DLcalc">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">DLcalc</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">LPF</span><span class="p">,</span> <span class="n">HPF</span><span class="p">,</span> <span class="n">epi</span><span class="p">,</span> <span class="n">baz</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">winlen</span><span class="o">=</span><span class="mf">10.</span><span class="p">,</span> <span class="n">ptype</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zcomp</span><span class="o">=</span><span class="s1">&#39;Z&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">DLcalc</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">LPF</span><span class="p">,</span> <span class="n">HPF</span><span class="p">,</span> <span class="n">epi</span><span class="p">,</span> <span class="n">baz</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">winlen</span><span class="o">=</span><span class="mf">10.</span><span class="p">,</span> <span class="n">ptype</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zcomp</span><span class="o">=</span><span class="s1">'Z'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    DORAN-LASKE calculation for one freq, one orbit of surface wave</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -572,31 +575,46 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    stream : float</span>
-<span class="sd">        Latitude of origin point (deg)</span>
-<span class="sd">    lon1 : float</span>
-<span class="sd">        Longitude of origin point (deg)</span>
-<span class="sd">    lat2 : float</span>
-<span class="sd">        Latitude of end point (deg)</span>
-<span class="sd">    lon2 : float</span>
-<span class="sd">        Longitude of end point (deg)</span>
-<span class="sd">    map* : :class:`~numpy.ndarray`</span>
-<span class="sd">        maps of Rayleigh-wave dispersion at various frequencies</span>
+<span class="sd">    stream : :class:`~obspy.core.Stream`</span>
+<span class="sd">        Three-component seismograms starting at the event origin time.</span>
+<span class="sd">        The stream is not modified.</span>
+<span class="sd">    Rf : float</span>
+<span class="sd">        Frequency of interest (mHz)</span>
+<span class="sd">    LPF : float</span>
+<span class="sd">        Corner frequency of the lowpass filter (Hz)</span>
+<span class="sd">    HPF : float</span>
+<span class="sd">        Corner frequency of the highpass filter (Hz)</span>
+<span class="sd">    epi : float</span>
+<span class="sd">        Epicentral distance along the orbit (km)</span>
+<span class="sd">    baz : float</span>
+<span class="sd">        Back-azimuth along the orbit (deg)</span>
+<span class="sd">    A : :class:`~numpy.ndarray`</span>
+<span class="sd">        Path-averaged group velocity (km/s) as a function of</span>
+<span class="sd">        frequency (mHz), as returned by :func:`~orientpy.utils.pathvels`</span>
+<span class="sd">    winlen : float</span>
+<span class="sd">        Length of the time window around the predicted arrival,</span>
+<span class="sd">        in number of periods</span>
+<span class="sd">    ptype : int</span>
+<span class="sd">        Not used</span>
+<span class="sd">    zcomp : str</span>
+<span class="sd">        Vertical Component Identifier</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    R1 : :class:`~numpy.ndarray`</span>
-<span class="sd">        R1 velocity path</span>
+<span class="sd">    phi : float</span>
+<span class="sd">        Azimuth of H1 (or HN) component (deg)</span>
+<span class="sd">    cc : float</span>
+<span class="sd">        Correlation coefficient between the Hilbert-transformed vertical</span>
+<span class="sd">        and radial components at the azimuth `phi`</span>
 
-<span class="sd">    R2 : :class:`~numpy.ndarray`</span>
-<span class="sd">        R2 velocity path</span>
+<span class="sd">    """</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="c1"># Pre-process</span>
-    <span class="n">stream</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">&#39;hann&#39;</span><span class="p">,</span> <span class="n">max_percentage</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-    <span class="n">stream</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;lowpass&quot;</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">LPF</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">zerophase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">stream</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">&quot;highpass&quot;</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">HPF</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">zerophase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Pre-process a copy, so that the input stream is not modified</span>
+    <span class="c1"># and can be re-used for other frequencies and orbits</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s1">'hann'</span><span class="p">,</span> <span class="n">max_percentage</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"lowpass"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">LPF</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">zerophase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">stream</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s2">"highpass"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">HPF</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">zerophase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">stream</span><span class="o">.</span><span class="n">detrend</span><span class="p">()</span>
 
     <span class="c1"># Window info</span>
@@ -611,11 +629,11 @@
 
     <span class="c1"># Extract waveform data for each component</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">tr1</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">&#39;1&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
-        <span class="n">tr2</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">&#39;2&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+        <span class="n">tr1</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">'1'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+        <span class="n">tr2</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">'2'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="n">tr1</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">&#39;N&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
-        <span class="n">tr2</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">&#39;E&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+        <span class="n">tr1</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">'N'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
+        <span class="n">tr2</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="s1">'E'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
     <span class="n">trZ</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="n">zcomp</span><span class="o">.</span><span class="n">upper</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>
 
     <span class="c1"># Calculate Hilbert transform of vertical trace data</span>
@@ -654,7 +672,7 @@
 <div class="viewcode-block" id="estimate">
 <a class="viewcode-back" href="../../api.html#orientpy.utils.estimate">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">estimate</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">ind</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Function to estimate final azimuth from</span>
 
 <span class="sd">    ADRIAN. K. DORAN and GABI LASKE, DLOPy VERSION 1.0,</span>
@@ -674,11 +692,13 @@
 <span class="sd">        Mean value of robust, bootstrapped estimates</span>
 
 <span class="sd">    s : float</span>
-<span class="sd">        2 Standard deviations of robust, bootstrapped estimates</span>
+<span class="sd">        2 x 1.96 circular standard deviations of robust,</span>
+<span class="sd">        bootstrapped estimates (full width of the 95% confidence</span>
+<span class="sd">        interval)</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># Get phi&#39;, where conditions are met</span>
+    <span class="c1"># Get phi', where conditions are met</span>
     <span class="n">phip</span> <span class="o">=</span> <span class="n">phi</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
 
     <span class="c1"># Re-center at circular mean</span>
