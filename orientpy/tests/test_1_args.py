@@ -4,8 +4,7 @@ from pathlib import Path
 import pytest
 
 
-dbfile = str(files('orientpy') /
-                           'examples/data/LOBS3.pkl')
+dbfile = str(files('orientpy') / 'examples/data/LOBS3.pkl')
 
 
 def test_dl_calc_args():

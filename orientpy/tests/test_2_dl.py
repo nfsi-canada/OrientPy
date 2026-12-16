@@ -6,8 +6,7 @@ from pathlib import Path
 import pytest
 
 
-dbfile = str(files('orientpy') /
-                           'examples/data/LOBS3.pkl')
+dbfile = str(files('orientpy') / 'examples/data/LOBS3.pkl')
 
 curdir = Path.cwd()
 dldir = curdir / 'DL_RESULTS'

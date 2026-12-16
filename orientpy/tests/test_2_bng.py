@@ -5,8 +5,7 @@ from importlib.resources import files
 from pathlib import Path
 
 
-dbfile = str(files('orientpy') /
-                           'examples/data/LOBS3.pkl')
+dbfile = str(files('orientpy') / 'examples/data/LOBS3.pkl')
 
 curdir = Path.cwd()
 bngdir = curdir / 'BNG_RESULTS'
