@@ -222,9 +222,6 @@ class Orient(object):
 
         except Exception:
             raise Exception(" Start and end request times have not been set")
-            self.meta.accept = False
-            if returned:
-                return self.meta.accept
 
         # Get waveforms
         if verbose:
@@ -388,6 +385,9 @@ class BNG(Orient):
                 # Use sets to avoid sorting complications
                 comps_codes = list(test_key)
                 break
+        else:
+            raise Exception(
+                "Unrecognized component codes: " + ", ".join(comps_id))
 
         # Temporarily modify channel codes,
         # assuming that N/E are not oriented properly

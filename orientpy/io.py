@@ -82,12 +82,9 @@ def download_data(client=None, sta=None, start=UTCDateTime(),
     -------
     err : bool
         Boolean for error handling (`False` is associated with success)
-    trN : :class:`~obspy.core.Trace`
-        Trace of North component of motion
-    trE : :class:`~obspy.core.Trace`
-        Trace of East component of motion
-    trZ : :class:`~obspy.core.Trace`
-        Trace of Vertical component of motion
+    st : :class:`~obspy.core.Stream`
+        Stream containing the three components (Z, N, E or Z, 1, 2),
+        or None if the request failed
 
     """
 
@@ -97,6 +94,7 @@ def download_data(client=None, sta=None, start=UTCDateTime(),
     from numpy import any
     from math import floor
 
+    st = None
     for loc in sta.location:
 
         # Construct location name
