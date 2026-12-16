@@ -136,6 +136,7 @@ def download_data(client=None, sta=None, start=UTCDateTime(),
             break
         else:
             print("*              - Stream is missing components")
+            st = None
 
     # Check the correct 3 components exist
     if st is None:

@@ -92,12 +92,12 @@ def get_dl_calc_arguments(argv=None):
         action="store",
         type=str,
         dest="server_cat",
-        default="IRIS",
+        default="USGS",
         help="Catalogue server setting: Key string for recognized server " +
              "that provide `available_event_catalogs` service (one of '" +
              "AUSPASS', 'BGR', 'EARTHSCOPE', 'EIDA', 'EMSC', 'ETH', " +
              "'GEOFON', 'GEONET', 'GFZ', 'ICGC', 'IESDMC', 'INGV', 'IPGP', " +
-             "'IRIS', 'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
+             "'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
              "'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', " +
              "'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', " +
              "'USGS', 'USP'). [Default 'IRIS']")
