@@ -1,10 +1,10 @@
 import numpy as np
-from pkg_resources import resource_filename
+from importlib.resources import files
 from pathlib import Path
 import pytest
 
 
-dbfile = resource_filename('orientpy',
+dbfile = str(files('orientpy') /
                            'examples/data/LOBS3.pkl')
 
 
@@ -36,9 +36,9 @@ def test_dl_calc_args():
     with pytest.raises(SystemExit):
         dl.get_dl_calc_arguments([
             dbfile, '--user-auth', 'abcd'])
-    # local data
+    # SDS path
     args = dl.get_dl_calc_arguments([
-        dbfile, '--local-data', 'bla'])
+        dbfile, '--SDS-path', 'bla'])
     # dtype
     args = dl.get_dl_calc_arguments([
         dbfile, '--dtype', 'SAC'])
@@ -91,9 +91,9 @@ def test_bng_calc_args():
     with pytest.raises(SystemExit):
         bng.get_bng_calc_arguments([
             dbfile, '--user-auth', 'abcd'])
-    # local data
+    # SDS path
     args = bng.get_bng_calc_arguments([
-        dbfile, '--local-data', 'bla'])
+        dbfile, '--SDS-path', 'bla'])
     # dtype
     args = bng.get_bng_calc_arguments([
         dbfile, '--dtype', 'SAC'])
