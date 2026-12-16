@@ -67,7 +67,7 @@ def get_bng_calc_arguments(argv=None):
         dest="localdata",
         default=None,
         help="Specify absolute path to a SeisComP Data Structure (SDS) " +
-             "archive containing day-long SAC or MSEED files" +
+             "archive containing day-long SAC or MSEED files " +
              "(e.g., --SDS-path=/Home/username/Data/SDS). " +
              "See https://www.seiscomp.de/seiscomp3/doc/applications/slarchive/SDS.html " +
              "for details on the SDS format. If this option is used, it takes " +
@@ -101,7 +101,7 @@ def get_bng_calc_arguments(argv=None):
              "'IRISPH5', 'ISC', 'KNMI', 'KOERI', 'LMU', 'NCEDC', " +
              "'NIEP', 'NOA', 'NRCAN', 'ODC', 'ORFEUS', 'RASPISHAKE', " +
              "'RESIF', 'RESIFPH5', 'SCEDC', 'TEXNET', 'UIB-NORSAR', " +
-             "'USGS', 'USP'). [Default 'IRIS']")
+             "'USGS', 'USP'). [Default 'USGS']")
     Svparm.add_argument(
         "--server-wf",
         action="store",
