@@ -464,7 +464,9 @@ def DLcalc(stream, Rf, LPF, HPF, epi, baz, A, winlen=10., ptype=0, zcomp='Z'):
 
     """
 
-    # Pre-process
+    # Pre-process a copy, so that the input stream is not modified
+    # and can be re-used for other frequencies and orbits
+    stream = stream.copy()
     stream.taper(type='hann', max_percentage=0.05)
     stream.filter("lowpass", freq=LPF, corners=4, zerophase=True)
     stream.filter("highpass", freq=HPF, corners=4, zerophase=True)
