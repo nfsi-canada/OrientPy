@@ -195,7 +195,7 @@ def download_data(client=None, sta=None, start=UTCDateTime(),
             print("* Lengths are incompatible: ")
             [print("*     "+str(tr.stats.npts)) for tr in st]
             print("*     Trimming to shortest segment")
-            L = int(np.unique(np.min(np.array([len(tr.data) for tr in st]))))
+            L = int(np.min([len(tr.data) for tr in st]))
             st[0].data = st[0].data[0:L]
             st[1].data = st[1].data[0:L]
             st[2].data = st[2].data[0:L]
