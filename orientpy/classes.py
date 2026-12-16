@@ -73,9 +73,9 @@ class Meta(object):
         self.dep = event.origins[0].depth
 
         # Check if depth is valid type
+        # (ObsPy event depths are always given in meters)
         if self.dep is not None:
-            if self.dep > 1000.:
-                self.dep = self.dep/1000.
+            self.dep = self.dep/1000.
         else:
             self.dep = 10.
 
