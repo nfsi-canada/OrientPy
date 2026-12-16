@@ -1,12 +1,12 @@
 import stdb
 import numpy as np
 import shutil
-from pkg_resources import resource_filename
+from importlib.resources import files
 from pathlib import Path
 import pytest
 
 
-dbfile = resource_filename('orientpy',
+dbfile = str(files('orientpy') /
                            'examples/data/LOBS3.pkl')
 
 curdir = Path.cwd()

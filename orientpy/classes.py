@@ -30,7 +30,7 @@ from scipy.stats import circstd as cstd
 from scipy.stats import hmean as hm
 from orientpy import io, utils, plotting
 from obspy.signal.rotate import rotate_rt_ne, rotate_ne_rt
-from pkg_resources import resource_filename
+from importlib.resources import files
 
 
 class Meta(object):
@@ -578,19 +578,19 @@ class DL(Orient):
         R2cc = np.zeros(nper)
 
         # Load group velocity maps
-        map10 = np.loadtxt(resource_filename('orientpy',
+        map10 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.10.txt'))
-        map15 = np.loadtxt(resource_filename('orientpy',
+        map15 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.15.txt'))
-        map20 = np.loadtxt(resource_filename('orientpy',
+        map20 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.20.txt'))
-        map25 = np.loadtxt(resource_filename('orientpy',
+        map25 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.25.txt'))
-        map30 = np.loadtxt(resource_filename('orientpy',
+        map30 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.30.txt'))
-        map35 = np.loadtxt(resource_filename('orientpy',
+        map35 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.35.txt'))
-        map40 = np.loadtxt(resource_filename('orientpy',
+        map40 = np.loadtxt(str(files('orientpy') /
                                              'dispmaps/R.gv.40.txt'))
 
         # Get parameters for R2
