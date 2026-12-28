@@ -3,14 +3,13 @@
 import stdb
 import pickle
 import numpy as np
-import copy
 # from numpy import nan
 
 from obspy.clients.fdsn import Client as FDSN_Client
 from obspy.clients.filesystem.sds import Client as SDS_Client
 from obspy import UTCDateTime
 
-from orientpy import DL, utils
+from orientpy import DL, io, utils
 
 from pathlib import Path
 from argparse import ArgumentParser
@@ -372,12 +371,7 @@ def main(args=None):
             continue
 
         # Temporary print locations
-        tlocs = copy.copy(sta.location)
-        if len(tlocs) == 0:
-            tlocs = ['']
-        for il in range(0, len(tlocs)):
-            if len(tlocs[il]) == 0:
-                tlocs.append("--")
+        tlocs = [loc or "--" for loc in io.location_codes(sta.location)]
 
         # Update Display
         if args.verb > 1:

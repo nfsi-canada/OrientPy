@@ -6,6 +6,8 @@ A sensor with a known azimuth of H1 (clockwise from North, with H2
 the source-station path. Both methods should recover that azimuth.
 """
 
+from unittest.mock import Mock
+
 import stdb
 import numpy as np
 import scipy.signal as sig
@@ -131,3 +133,24 @@ def test_catclean_only_flags_nearby_times():
     reps = np.unique(utils.catclean(cat))
     # Aftershock 10 minutes later is a repeat; event 5 days earlier is not
     assert list(reps) == [1]
+
+
+@pytest.mark.parametrize('locations, expected', [
+    ('00', ['00']), ('AB', ['AB']), ('', ['']), ('--', ['']),
+    (['10', '00'], ['10', '00']), (('--', 'AB'), ['', 'AB']),
+    ([], ['']),
+])
+def test_location_codes(locations, expected):
+    from orientpy import io
+
+    sta = get_sta()
+    sta.location = locations[:]
+    x = np.arange(121., dtype=float)
+    stream = sensor_stream(sta, x, x, x, 0.)
+    client = Mock()
+    client.get_waveforms.side_effect = [Stream()] * (len(expected) - 1) + [stream]
+    err, data = io.download_data(client, sta, T0, T0 + 119.)
+    calls = client.get_waveforms.call_args_list
+    assert [c.kwargs['location'] for c in calls] == expected
+    assert not err and len(data) == 3
+    assert sta.location == locations

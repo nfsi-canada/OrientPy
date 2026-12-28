@@ -4,7 +4,6 @@ from obspy.clients.fdsn import Client
 from obspy import UTCDateTime, read, Stream, Trace
 import os
 import math
-import copy
 from numpy import nan, isnan, abs
 
 
@@ -53,6 +52,13 @@ def traceshift(trace, tt):
     return rtrace
 
 
+def location_codes(locations):
+    """Return station location codes in request order, with blanks as ''."""
+    if isinstance(locations, str):
+        locations = [locations]
+    return ['' if loc == '--' else loc for loc in locations] or ['']
+
+
 def download_data(client=None, sta=None, start=UTCDateTime(),
                   end=UTCDateTime(), verbose=False,
                   zcomp='Z'):
@@ -95,13 +101,7 @@ def download_data(client=None, sta=None, start=UTCDateTime(),
     from math import floor
 
     st = None
-    for loc in sta.location:
-
-        # Construct location name
-        if loc == "--":
-            tloc = ""
-        else:
-            tloc = copy.copy(loc)
+    for tloc in location_codes(sta.location):
 
         # Construct Channel List
         cha = sta.channel.upper() + '?'
