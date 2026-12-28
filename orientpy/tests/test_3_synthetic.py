@@ -154,3 +154,69 @@ def test_location_codes(locations, expected):
     assert [c.kwargs['location'] for c in calls] == expected
     assert not err and len(data) == 3
     assert sta.location == locations
+
+
+@pytest.mark.parametrize('method', ['bng', 'dl'])
+@pytest.mark.parametrize('convention', [2, 3, 4])
+def test_horizontal_order_cli(tmp_path, monkeypatch, method, convention):
+    """Both H2 conventions must recover the same H1 azimuth."""
+    from obspy.core.event import Catalog
+    from orientpy.scripts import bng_calc, dl_calc
+
+    sta = get_sta()
+    event = get_event(-10., 160.)
+    client = Mock()
+    client.get_events.return_value = Catalog([event])
+    script = bng_calc if method == 'bng' else dl_calc
+    monkeypatch.setattr(script, 'FDSN_Client', lambda **kwargs: client)
+    parse = (bng_calc.get_bng_calc_arguments if method == 'bng'
+             else dl_calc.get_dl_calc_arguments)
+    args = parse([dbfile, '--keys', 'LOBS3', '--coord-system', str(convention)])
+    args.saveloc = str(tmp_path)
+    args.new_sr = None
+
+    sensor = BNG(sta) if method == 'bng' else DL(sta)
+    sensor.add_event(event, gacmin=5., gacmax=180.)
+    baz = np.radians(sensor.meta.baz)
+    rng = np.random.default_rng(8)
+    if method == 'bng':
+        args.wlen, args.tt, args.bp = 60., [-5., 15.], None
+        t = (np.arange(120.) - 65.) / 4.
+        radial = -1.e3 * (1. - t**2) * np.exp(-0.5 * t**2)
+        vertical = -radial + rng.standard_normal(len(t))
+    else:
+        radial = 1.e3 * rng.standard_normal(4 * 3600)
+        vertical = -np.imag(sig.hilbert(radial))
+    azimuth = 35.
+    stream = sensor_stream(sta, radial * np.cos(baz), radial * np.sin(baz),
+                           vertical, azimuth)
+    if convention == 3:
+        stream.select(component='2')[0].data *= -1
+    elif convention == 4:
+        stream.select(component='Z')[0].stats.channel = sta.channel + '3'
+    original = stream.copy()
+
+    events = []
+
+    def provide_waveforms(obj, **kwargs):
+        events.append(obj.meta)
+        obj.data = stream
+        return True
+
+    monkeypatch.setattr(type(sensor), 'download_data', provide_waveforms)
+    script.main(args)
+    meta, = events
+    phi = meta.phi if method == 'bng' else meta.R1phi
+    assert np.all(np.abs((phi - azimuth + 180.) % 360. - 180.) < 2.)
+    assert stream == original
+
+
+@pytest.mark.parametrize('method', ['bng', 'dl'])
+def test_coord_system_option(method):
+    from orientpy.scripts import bng_calc, dl_calc
+    parse = (bng_calc.get_bng_calc_arguments if method == 'bng'
+             else dl_calc.get_dl_calc_arguments)
+    assert parse([dbfile]).nameconv == 2
+    assert parse([dbfile, '--coord-system', '4']).zcomp == '3'
+    with pytest.raises(SystemExit):
+        parse([dbfile, '--coord-system', '5'])

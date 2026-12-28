@@ -273,6 +273,17 @@ class Orient(object):
         if returned:
             return self.meta.accept
 
+    def _analysis_stream(self, h2_ccw):
+        """Use the clockwise H1/H2 convention expected by rotate_ne_rt."""
+        stream = self.data.copy()
+        if h2_ccw:
+            if not stream.select(component='1') or not stream.select(component='2'):
+                raise ValueError("Counterclockwise H2 requires components 1 and 2")
+            # Keep the reference axis H1 and the vertical polarity unchanged.
+            for trace in stream.select(component='2'):
+                trace.data = -1.0 * trace.data
+        return stream
+
     def save(self, file):
 
         import pickle
@@ -320,7 +331,7 @@ class BNG(Orient):
 
         Orient.__init__(self, sta, zcomp=zcomp)
 
-    def calc(self, dphi, dts, tt, bp=None, showplot=False):
+    def calc(self, dphi, dts, tt, bp=None, showplot=False, h2_ccw=False):
         """
         Method to estimate azimuth of component `?H1` (or `?HN`). This
         method minimizes the energy (RMS) of the transverse component of
@@ -342,6 +353,9 @@ class BNG(Orient):
             corners of a bandpass filter (Hz)
         showplot : bool
             Whether or not to plot waveforms.
+        h2_ccw : bool
+            True if H2 is 90 degrees counterclockwise from H1. The default
+            assumes clockwise order. The reported azimuth always refers to H1.
 
         Attributes
         ----------
@@ -362,8 +376,7 @@ class BNG(Orient):
 
         """
 
-        # Work on a copy of the waveform data
-        stream = self.data.copy()
+        stream = self._analysis_stream(h2_ccw)
 
         # Identify components in Stream
         comps_id = [tr.stats.channel[2] for tr in stream]
@@ -535,7 +548,7 @@ class DL(Orient):
 
         Orient.__init__(self, sta, zcomp=zcomp)
 
-    def calc(self, showplot=False):
+    def calc(self, showplot=False, h2_ccw=False):
         """
         Method to estimate azimuth of component `?H1` (or `?HN`). This
         method maximizes the normalized covariance between the
@@ -549,6 +562,9 @@ class DL(Orient):
         ----------
         showplot : bool
             Whether or not to plot waveforms.
+        h2_ccw : bool
+            True if H2 is 90 degrees counterclockwise from H1. The default
+            assumes clockwise order. The reported azimuth always refers to H1.
 
         Attributes
         ----------
@@ -567,8 +583,7 @@ class DL(Orient):
 
         """
 
-        # Work on a copy of the waveform data
-        stream = self.data.copy()
+        stream = self._analysis_stream(h2_ccw)
 
         # Initialize surface wave arrays
         nper = 7
