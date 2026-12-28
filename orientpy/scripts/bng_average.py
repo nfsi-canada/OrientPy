@@ -5,11 +5,10 @@
 import stdb
 import pickle
 import numpy as np
-import copy
 import os
 
 from obspy import UTCDateTime
-from orientpy import utils, plotting
+from orientpy import io, utils, plotting
 
 from pathlib import Path
 from argparse import ArgumentParser
@@ -154,12 +153,7 @@ def main(args=None):
             raise Exception("Directory does not exist: ", indir, ", aborting")
 
         # Temporary print locations
-        tlocs = copy.copy(sta.location)
-        if len(tlocs) == 0:
-            tlocs = ['']
-        for il in range(0, len(tlocs)):
-            if len(tlocs[il]) == 0:
-                tlocs.append("--")
+        tlocs = [loc or "--" for loc in io.location_codes(sta.location)]
 
         # Update Display
         if args.verb > 1:

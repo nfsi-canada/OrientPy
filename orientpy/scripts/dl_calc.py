@@ -3,14 +3,13 @@
 import stdb
 import pickle
 import numpy as np
-import copy
 # from numpy import nan
 
 from obspy.clients.fdsn import Client as FDSN_Client
 from obspy.clients.filesystem.sds import Client as SDS_Client
 from obspy import UTCDateTime
 
-from orientpy import DL, utils
+from orientpy import DL, io, utils
 
 from pathlib import Path
 from argparse import ArgumentParser
@@ -160,14 +159,12 @@ def get_dl_calc_arguments(argv=None):
         "--coord-system",
         dest="nameconv",
         type=int,
+        choices=range(5),
         default=2,
-        help="Coordinate system specification of instrument. " +
-             "(0) Attempt Autodetect between 1 and 2; " +
-             "(1) HZ, HN, HE; " +
-             "(2) Left Handed: HZ, H2 90 CW H1; " +
-             "(3) Right Handed: HZ, H2 90 CCW H1 " +
-             "(4) Left Handed Numeric: H3, H2 90 CW H1. **Note**: " +
-             "This option is not implemented yet. [Default 2]")
+        help="Horizontal convention: 0 auto (NE or 12), 1 NE, "
+             "2 H2 90 degrees clockwise from H1 (default), "
+             "3 H2 90 degrees counterclockwise from H1, "
+             "4 clockwise with component 3 vertical.")
 
     # Timing
     Tmparm = parser.add_argument_group(
@@ -239,6 +236,8 @@ def get_dl_calc_arguments(argv=None):
 
     # Parse Arguments
     args = parser.parse_args(argv)
+    if args.nameconv == 4:
+        args.zcomp = '3'
 
     # Check inputs
     if not exist(args.indb):
@@ -372,12 +371,7 @@ def main(args=None):
             continue
 
         # Temporary print locations
-        tlocs = copy.copy(sta.location)
-        if len(tlocs) == 0:
-            tlocs = ['']
-        for il in range(0, len(tlocs)):
-            if len(tlocs[il]) == 0:
-                tlocs.append("--")
+        tlocs = [loc or "--" for loc in io.location_codes(sta.location)]
 
         # Update Display
         if args.verb > 1:
@@ -505,7 +499,7 @@ def main(args=None):
                 pickle.dump(dldata.data, open(evtdata, "wb"))
 
                 # Calculate DL orientation
-                dldata.calc(showplot=False)
+                dldata.calc(showplot=False, h2_ccw=args.nameconv == 3)
 
                 if args.verb > 1:
                     print("*    DLCalc Results: ")

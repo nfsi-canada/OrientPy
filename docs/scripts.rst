@@ -10,6 +10,11 @@ scripts that can be used to determine station orientation, which are described b
 All of them use a station database provided as a :class:`~stdb.StDb` dictionary. 
 
 
+For numbered horizontals the output is the clockwise azimuth of **H1** from
+north. Mode 3 reverses only H2 on a working copy. Saved waveforms retain
+their original polarity. Channel names alone cannot determine handedness.
+Use a fresh output directory or the overwrite option when changing conventions.
+
 BNG
 +++
 
@@ -111,11 +116,10 @@ Usage
 
       --keys STKEYS         Specify list of Station Keys in the database to process.
       --zcomp ZCOMP         Specify the Vertical Component Channel Identifier. [Default Z]
-      --coord-system NAMECONV
-                            Coordinate system specification of instrument. (0) Attempt Autodetect
-                            between 1 and 2; (1) HZ, HN, HE; (2) Left Handed: HZ, H2 90 CW H1; (3)
-                            Right Handed: HZ, H2 90 CCW H1 (4) Left Handed Numeric: H3, H2 90 CW H1.
-                            **Note**: This option is not implemented yet. [Default 2]
+      --coord-system {0,1,2,3,4}
+                            0 auto (NE or 12), 1 NE, 2 H2 90 degrees clockwise from H1
+                            (default), 3 H2 90 degrees counterclockwise from H1,
+                            4 clockwise with component 3 vertical.
 
     Timing Parameters:
       Parameters associated with event timing and window length.
@@ -317,11 +321,10 @@ Usage
 
       --keys STKEYS         Specify list of Station Keys in the database to process.
       --zcomp ZCOMP         Specify the Vertical Component Channel Identifier. [Default Z].
-      --coord-system NAMECONV
-                            Coordinate system specification of instrument. (0) Attempt Autodetect
-                            between 1 and 2; (1) HZ, HN, HE; (2) Left Handed: HZ, H2 90 CW H1; (3)
-                            Right Handed: HZ, H2 90 CCW H1 (4) Left Handed Numeric: H3, H2 90 CW H1.
-                            **Note**: This option is not implemented yet. [Default 2]
+      --coord-system {0,1,2,3,4}
+                            0 auto (NE or 12), 1 NE, 2 H2 90 degrees clockwise from H1
+                            (default), 3 H2 90 degrees counterclockwise from H1,
+                            4 clockwise with component 3 vertical.
 
     Timing Parameters:
       Parameters associated with event timing and window length.
